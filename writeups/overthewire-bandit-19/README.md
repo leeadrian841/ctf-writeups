@@ -53,7 +53,7 @@ bandit19@bandit:~$ ./bandit20-do whoami
 bandit20
 ```
 
-### Step 2: {what this step achieves}
+### Step 2: Using bandit20-do setuid to find out the password
 Knowing that bandit20-do had local privilege to access `bandit20` directly, I can use it to access the directory where the password is being stored at `/etc/bandit_pass/bandit20`.
 
 ```bash
