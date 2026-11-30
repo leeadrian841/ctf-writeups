@@ -4,7 +4,7 @@
 |------------|-------|
 | Platform   | OverTheWire |
 | Event      | Bandit |
-| Date       | 2026 |
+| Date       | 2026-10 |
 | Category   | Linux |
 | Difficulty | Medium |
 | Points     | N/A |
