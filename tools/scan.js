@@ -6,6 +6,7 @@
 // Used by tools/build.js (GitHub Pages) and tools/serve.js (local preview).
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 // Unfilled template placeholders such as "{your handle}" and "n/a" count as empty.
 const clean = (v) => {
@@ -71,13 +72,42 @@ const parse = (md, slug) => {
   };
 };
 
+// When each writeup's README was first committed, as { slug: epoch ms }. Newest / Oldest use it to
+// order writeups that share a Date (e.g. all "2026"). Needs full git history (fetch-depth: 0 in CI).
+// Without git, or for a writeup not committed yet, the slug is missing and the sorts treat it as newest.
+const addedTimes = (root) => {
+  let log = "";
+  try {
+    log = execFileSync("git", ["log", "--diff-filter=A", "--format=@%cI", "--name-only", "--", "writeups/*/README.md"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+  } catch {
+    return {};
+  }
+  const added = {};
+  let time = 0;
+  for (const line of log.split(/\r?\n/)) {
+    if (line.startsWith("@")) time = Date.parse(line.slice(1));
+    const m = line.match(/^writeups\/([^/]+)\/README\.md$/);
+    // git log lists newest first, so the last time seen for a slug is when it was first added.
+    if (m) added[m[1]] = time;
+  }
+  return added;
+};
+
 const scan = (root) => {
   const dir = path.join(root, "writeups");
   if (!fs.existsSync(dir)) return [];
+  const added = addedTimes(root);
   return fs
     .readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && fs.existsSync(path.join(dir, d.name, "README.md")))
-    .map((d) => parse(fs.readFileSync(path.join(dir, d.name, "README.md"), "utf8"), d.name));
+    .map((d) => ({
+      ...parse(fs.readFileSync(path.join(dir, d.name, "README.md"), "utf8"), d.name),
+      added: added[d.name] ?? null,
+    }));
 };
 
 module.exports = { scan, parse };

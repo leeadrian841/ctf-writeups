@@ -21,11 +21,10 @@
 
   // ---------- State ----------
 
-  // numeric: true sorts "Lvl 2" before "Lvl 10".
-  const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "base" });
+  const { byTitle } = CTF;
   const SORTS = {
-    newest: { label: "Newest", fn: (a, b) => (b.date || "").localeCompare(a.date || "") || byTitle(a, b) },
-    oldest: { label: "Oldest", fn: (a, b) => (a.date || "9999").localeCompare(b.date || "9999") || byTitle(a, b) },
+    newest: { label: "Newest", fn: CTF.newest },
+    oldest: { label: "Oldest", fn: CTF.oldest },
     title: { label: "Title A-Z", fn: byTitle },
     category: { label: "Category", fn: (a, b) => a.cat.name.localeCompare(b.cat.name) || byTitle(a, b) },
     difficulty: { label: "Difficulty", fn: (a, b) => (a.diff?.rank ?? 99) - (b.diff?.rank ?? 99) || byTitle(a, b) },

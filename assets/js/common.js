@@ -70,5 +70,16 @@ const CTF = (() => {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  return { esc, load, fmtDate, header };
+  // Sort helpers shared by the home page and the Newer / Older links.
+  // numeric: true sorts "Lvl 2" before "Lvl 10".
+  const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "base" });
+  // Oldest first: Date, then when the writeup was first committed, then title.
+  // Not committed yet (added: null) counts as the newest.
+  const byAge = (a, b) =>
+    (a.date || "").localeCompare(b.date || "") || (a.added ?? Infinity) - (b.added ?? Infinity) || byTitle(a, b);
+  // Writeups with no Date go last in both directions.
+  const newest = (a, b) => !a.date - !b.date || byAge(b, a);
+  const oldest = (a, b) => !a.date - !b.date || byAge(a, b);
+
+  return { esc, load, fmtDate, header, byTitle, newest, oldest };
 })();
