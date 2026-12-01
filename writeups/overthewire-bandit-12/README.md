@@ -6,7 +6,7 @@
 | Event      | Bandit |
 | Date       | 2026-10 |
 | Category   | Linux |
-| Difficulty | Medium |
+| Difficulty | Hard |
 | Points     | N/A |
 | Solves     | 0 |
 | Author     | OverTheWire |
