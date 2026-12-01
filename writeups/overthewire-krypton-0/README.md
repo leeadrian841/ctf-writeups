@@ -3,7 +3,7 @@
 | Field      | Value |
 |------------|-------|
 | Platform   | OverTheWire |
-| Event      | Bandit |
+| Event      | Krypton |
 | Date       | 2026-11 |
 | Category   | Cryptography |
 | Difficulty | Easy |
