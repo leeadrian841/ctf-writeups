@@ -4,7 +4,7 @@
 |------------|-------|
 | Platform   | OverTheWire |
 | Event      | Bandit |
-| Date       | 2026 |
+| Date       | 2026-11 |
 | Category   | Cryptography |
 | Difficulty | Easy |
 | Points     | N/A |

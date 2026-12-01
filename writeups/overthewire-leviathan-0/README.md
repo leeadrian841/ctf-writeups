@@ -4,7 +4,7 @@
 |------------|-------|
 | Platform   | OverTheWire |
 | Event      | Leviathan |
-| Date       | 2026 |
+| Date       | 2026-11 |
 | Category   | Reverse Engineering |
 | Difficulty | Easy |
 | Points     | N/A |
